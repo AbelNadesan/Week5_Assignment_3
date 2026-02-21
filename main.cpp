@@ -9,7 +9,7 @@ public:
 
 class Dog : public Animal {
 public:
-    void speak() final override { cout << "Dog barks" << endl; } // final step
+    void speak() final override { cout << "Dog barks" << endl; }
 };
 
 class Cat : public Animal {
@@ -17,18 +17,18 @@ public:
     void speak() override { cout << "Cat meows" << endl; }
 };
 
-// BabyDog override attempt (won't compile if uncommented)
+// Uncommenting this will fail because Dog::speak is final
 // class BabyDog : public Dog {
 // public:
-//     void speak() override { cout << "BabyDog barks" << endl; } // ERROR: Dog::speak is final
+//     void speak() override { cout << "BabyDog barks" << endl; } // ERROR
 // };
 
-class Walker : public Animal {   
+class Walker : virtual public Animal {
 public:
     void speak() override { cout << "Walker walks" << endl; }
 };
 
-class Swimmer : public Animal {  
+class Swimmer : virtual public Animal {
 public:
     void speak() override { cout << "Swimmer swims" << endl; }
 };
@@ -36,13 +36,25 @@ public:
 class Amphibian : public Walker, public Swimmer {
 public:
     int age{0};
+
+    void speak() override {
+        cout << "Amphibian does both" << endl;
+    }
 };
 
 int main() {
+    Dog d;
+    Cat c;
+    Walker w;
+    Swimmer s;
     Amphibian a;
     a.age = 5;
 
+    Animal* arr[] = { &d, &c, &w, &s, &a };
+    for (Animal* p : arr) p->speak();
 
-    cout << "Made Amphibian with age " << a.age << endl;
+    Animal* basePtr = &a;  
+    basePtr->speak();
+
     return 0;
 }
